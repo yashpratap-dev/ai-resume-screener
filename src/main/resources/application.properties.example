@@ -1,0 +1,54 @@
+# ============================================================
+#  Server
+# ============================================================
+server.port=8080
+
+# ============================================================
+#  Database  –  replace the three placeholders below
+# ============================================================
+spring.datasource.url=jdbc:postgresql://localhost:5432/resume_screener
+spring.datasource.username=YOUR_DB_USERNAME
+spring.datasource.password=YOUR_DB_PASSWORD
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# ============================================================
+#  JPA / Hibernate
+# ============================================================
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.open-in-view=false
+
+# ============================================================
+#  Spring AI  –  Groq (OpenAI-compatible)
+#  Get your free key at https://console.groq.com
+# ============================================================
+spring.ai.openai.api-key=YOUR_GROQ_API_KEY_HERE
+spring.ai.openai.base-url=https://api.groq.com/openai
+spring.ai.openai.chat.options.model=llama3-8b-8192
+spring.ai.openai.chat.options.temperature=0.3
+# Groq does not expose an embeddings endpoint; disable to prevent startup error
+spring.ai.openai.embedding.enabled=false
+
+# ============================================================
+#  JWT
+#  Generate a strong secret:  openssl rand -base64 32
+# ============================================================
+app.jwt.secret=YOUR_BASE64_ENCODED_256_BIT_SECRET_HERE
+app.jwt.expiration-ms=900000
+app.jwt.refresh-expiration-ms=604800000
+
+# ============================================================
+#  File upload
+# ============================================================
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=10MB
+
+# ============================================================
+#  SpringDoc / Swagger UI  ->  http://localhost:8080/swagger-ui.html
+# ============================================================
+springdoc.api-docs.path=/v3/api-docs
+springdoc.swagger-ui.path=/swagger-ui.html
+springdoc.swagger-ui.operationsSorter=method
+springdoc.swagger-ui.tags-sorter=alpha
