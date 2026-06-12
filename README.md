@@ -56,3 +56,111 @@ Built with a clean, layered Spring Boot architecture, secured with JWT authentic
 ---
 
 ## 🏗️ Architecture
+
+**Request Flow:**
+
+`Controller → Service → Repository → PostgreSQL`
+
+**AI Flow:**
+
+`Service → Groq LLM (via Spring AI) → Structured JSON Response`
+
+- ✅ Clean **DTO** pattern for all requests/responses
+- ✅ **Global Exception Handler** with custom exception types
+- ✅ **Pagination** on all list endpoints
+- ✅ Stateless **JWT** security layer
+
+---
+
+## 📡 API Reference
+
+### 🔑 Authentication
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/auth/register` | Register a new user |
+| `POST` | `/api/auth/login` | Login and receive JWT tokens |
+| `POST` | `/api/auth/refresh` | Refresh access token |
+
+### 📄 Resume & Screening
+| Method | Endpoint | Auth | Description |
+|---|---|:---:|---|
+| `POST` | `/api/resumes/upload` | 🔒 | Upload a resume PDF |
+| `POST` | `/api/resumes/{id}/analyze` | 🔒 | AI-extract skills, experience & education |
+| `POST` | `/api/resumes/{id}/screen` | 🔒 | Score resume against a job description |
+| `GET` | `/api/resumes/{id}/screenings` | 🔒 | Paginated screening history |
+
+### 📊 Dashboard & Admin
+| Method | Endpoint | Auth | Description |
+|---|---|:---:|---|
+| `GET` | `/api/dashboard/resumes?minScore=70` | 🔒 | Filtered resume dashboard |
+| `GET` | `/api/dashboard/screenings?minScore=70` | 🔒 | Filtered screening dashboard |
+| `GET` | `/api/admin/users` | 👮 | List all users (Admin only) |
+| `GET` | `/api/admin/users/{id}/resumes` | 👮 | View any user's resumes (Admin only) |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- ☑️ Java 17+
+- ☑️ Maven
+- ☑️ PostgreSQL
+- ☑️ Free [Groq API Key](https://console.groq.com)
+
+### Installation
+
+**1. Clone the repository**
+
+    git clone https://github.com/yashpratap-dev/ai-resume-screener.git
+    cd ai-resume-screener
+
+**2. Create the database**
+
+    CREATE DATABASE resume_screener;
+
+**3. Configure environment**
+
+Copy `application.properties.example` → `application.properties` and update:
+
+    spring.datasource.username=your_db_username
+    spring.datasource.password=your_db_password
+    spring.ai.openai.api-key=your_groq_api_key
+    app.jwt.secret=your_jwt_secret
+
+**4. Run the application**
+
+    mvn spring-boot:run
+
+**5. Explore the API**
+
+Open Swagger UI → **http://localhost:8080/swagger-ui.html**
+
+---
+
+## 🔒 Security Highlights
+
+- 🔑 Passwords hashed with **BCrypt**
+- 🛡️ Stateless **JWT-based** authentication (access + refresh tokens)
+- 👥 **Role-based authorization** (USER / ADMIN)
+- 🚫 Credentials excluded from version control via `.gitignore`
+
+---
+
+## 📌 Roadmap
+
+- [ ] Redis caching for repeated AI analysis
+- [ ] Async resume processing with job queues
+- [ ] React-based frontend dashboard
+- [ ] Bulk resume upload & batch screening
+
+---
+
+<div align="center">
+
+### 👨‍💻 Author
+
+**Yash Pratap Singh**
+
+[![GitHub](https://img.shields.io/badge/GitHub-yashpratap--dev-181717?style=flat-square&logo=github)](https://github.com/yashpratap-dev)
+
+</div>
